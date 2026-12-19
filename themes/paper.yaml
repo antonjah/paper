@@ -1,10 +1,10 @@
 # ──────────────────────────────────────────────────────────────────────────────
-#  PAPER LAUNCHER — flat, brutalist, print/editorial theme (dark + light)
+#  PAPER — flat, brutalist, print/editorial theme (dark + light)
 #
-#  Install: copy to /config/themes/paper_launcher.yaml, make sure configuration.yaml has
+#  Install: copy to /config/themes/paper.yaml, make sure configuration.yaml has
 #     frontend:
 #       themes: !include_dir_merge_named themes
-#  then Developer tools → YAML → "Reload themes" and pick "Paper Launcher" in your profile.
+#  then Developer tools → YAML → "Reload themes" and pick "Paper" in your profile.
 #
 #  Font: add ONE Dashboard resource (Settings → Dashboards → ⋮ → Resources), type "Stylesheet":
 #     https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap
@@ -17,7 +17,7 @@
 #  itself consumes is written as a literal. `var(--paper-*)` is used for Bubble Card and
 #  custom variables only.
 # ──────────────────────────────────────────────────────────────────────────────
-Paper Launcher:
+Paper:
 
   # ════════════════ SHARED (both modes): geometry, borders, type ════════════════
   paper-border-width: "1.5px"

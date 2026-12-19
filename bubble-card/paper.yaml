@@ -1,22 +1,22 @@
-# Paper Launcher — Bubble Card module (global)
+# Paper — Bubble Card module (global)
 #
 # Applies to EVERY Bubble Card as soon as it is installed (is_global: true), so the
-# dashboard needs no per-card `styles:`. Needs the "Paper Launcher" HA theme to be active:
+# dashboard needs no per-card `styles:`. Needs the "Paper" HA theme to be active:
 # all colours / radii / borders come from its `--paper-*` and `--bubble-*` variables, so this
 # one file restyles itself for dark and light.
 #
 # Install — pick ONE:
-#   A) Bubble Card Tools installed: copy this file to /config/www/bubble/modules/paper_launcher.yaml
+#   A) Bubble Card Tools installed: copy this file to /config/www/bubble/modules/paper.yaml
 #   B) No Bubble Card Tools: append the block below to /config/www/bubble/bubble-modules.yaml
 #      (create the file if it does not exist).
 # Then hard-refresh the dashboard (Cmd/Ctrl+Shift+R).
 #
 # Same CSS without modules: paste the `code:` body into a card's `styles: |` (YAML editor).
-paper_launcher:
-  name: Paper Launcher
+paper:
+  name: Paper
   version: v1.0.0
   creator: antonjah
-  description: Flat, brutalist paper/ink styling for all Bubble Cards. Pairs with the Paper Launcher theme.
+  description: Flat, brutalist paper/ink styling for all Bubble Cards. Pairs with the Paper theme.
   is_global: true
   code: |
     /* ── 1. Type: condensed, bold, tabular numerals ───────────────────────── */
@@ -162,7 +162,7 @@ paper_launcher:
       background-color: transparent;
       color: var(--paper-ink);
     }
-    /* Play/pause is the one round, red-outlined control (cf. the launcher's Spotify widget). */
+    /* Play/pause is the one round, red-outlined control. */
     .bubble-play-pause-button {
       border: var(--paper-border-width-strong, 2px) solid var(--paper-red) !important;
       border-radius: 50% !important;
