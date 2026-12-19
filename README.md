@@ -3,9 +3,12 @@
 A flat, square, paper-and-ink theme for Home Assistant and Bubble Card.
 Dark and light mode, one red accent, no shadows, blur or gradients.
 
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=antonjah&repository=paper&category=theme)
+
 ## Install
 
-1. Copy `themes/paper_launcher.yaml` to `/config/themes/`, reload themes and select **Paper Launcher** in your profile.
+1. Install the theme with the button above, or copy `themes/paper_launcher.yaml` to `/config/themes/`.
+   Reload themes and select **Paper Launcher** in your profile.
    `configuration.yaml` needs `frontend: themes: !include_dir_merge_named themes`.
 2. Add a dashboard resource of type **Stylesheet** for the font:
    `https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&display=swap`
