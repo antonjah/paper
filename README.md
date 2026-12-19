@@ -1,5 +1,7 @@
 # Paper Launcher
 
+> **WARNING:** This project is built and maintained completely using AI. I only have so much time to spend on projects and this is not one of them.
+
 A flat, square, paper-and-ink theme for Home Assistant and Bubble Card.
 Dark and light mode, one red accent, no shadows, blur or gradients.
 
