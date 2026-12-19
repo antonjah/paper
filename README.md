@@ -3,6 +3,10 @@
 
 # Paper
 
+| Dark | Light |
+|---|---|
+| ![Paper in dark mode](docs/dark.png) | ![Paper in light mode](docs/light.png) |
+
 ## Install
 
 [![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=antonjah&repository=paper&category=theme)
