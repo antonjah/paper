@@ -1,0 +1,635 @@
+# ──────────────────────────────────────────────────────────────────────────────
+#  PAPER LAUNCHER — flat, brutalist, print/editorial theme (dark + light)
+#
+#  Install: copy to /config/themes/paper_launcher.yaml, make sure configuration.yaml has
+#     frontend:
+#       themes: !include_dir_merge_named themes
+#  then Developer tools → YAML → "Reload themes" and pick "Paper Launcher" in your profile.
+#
+#  Font: add ONE Dashboard resource (Settings → Dashboards → ⋮ → Resources), type "Stylesheet":
+#     https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap
+#  Without it the stack silently falls back to Oswald/Arial Narrow/Roboto Condensed.
+#
+#  Rules: 0px radius (circles only where a round shape carries meaning), no shadows,
+#  no blur, no gradients, 1.5px/2px solid borders, one accent colour (paper red).
+#
+#  Note: HA derives `--rgb-*` helpers only from literal colours, so every colour that HA
+#  itself consumes is written as a literal. `var(--paper-*)` is used for Bubble Card and
+#  custom variables only.
+# ──────────────────────────────────────────────────────────────────────────────
+Paper Launcher:
+
+  # ════════════════ SHARED (both modes): geometry, borders, type ════════════════
+  paper-border-width: "1.5px"
+  paper-border-width-strong: "2px"
+  paper-font-stack: '"Barlow Condensed", "Oswald", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif'
+
+  # ── Typography ──
+  primary-font-family: var(--paper-font-stack)
+  ha-font-family-body: var(--paper-font-stack)
+  ha-font-family-heading: var(--paper-font-stack)
+  ha-card-header-font-family: var(--paper-font-stack)
+  paper-font-common-base_-_font-family: var(--paper-font-stack)
+  paper-font-body1_-_font-family: var(--paper-font-stack)
+  paper-font-subhead_-_font-family: var(--paper-font-stack)
+  paper-font-title_-_font-family: var(--paper-font-stack)
+  paper-font-headline_-_font-family: var(--paper-font-stack)
+  paper-font-caption_-_font-family: var(--paper-font-stack)
+  ha-font-weight-light: "400"
+  ha-font-weight-normal: "500"
+  ha-font-weight-body: "500"
+  ha-font-weight-medium: "600"
+  ha-font-weight-action: "600"
+  ha-font-weight-bold: "700"
+  ha-font-weight-heading: "700"
+
+  # ── HA colour scales ──
+  # HA builds every button / chip / tonal surface from these three 05→95 scales and picks a
+  # different step per mode, so the steps below are chosen to satisfy both modes at once.
+  # Text-on-fill pairs resolved from the steps all meet 4.5:1.
+  ha-color-primary-05: "#161616"
+  ha-color-primary-10: "#1E1E1C"
+  ha-color-primary-20: "#262624"
+  ha-color-primary-30: "#A02218"
+  ha-color-primary-40: "#B8291C"
+  ha-color-primary-50: "#A82418"
+  ha-color-primary-60: "#F26B5E"
+  ha-color-primary-70: "#EB5144"
+  ha-color-primary-80: "#E1DCCD"
+  ha-color-primary-90: "#E6E1D2"
+  ha-color-primary-95: "#F5F2E8"
+  ha-color-red-05: "#161616"
+  ha-color-red-10: "#1E1E1C"
+  ha-color-red-20: "#262624"
+  ha-color-red-30: "#8E1F15"
+  ha-color-red-40: "#A82418"
+  ha-color-red-50: "#B8291C"
+  ha-color-red-60: "#F26B5E"
+  ha-color-red-70: "#EB5144"
+  ha-color-red-80: "#E1DCCD"
+  ha-color-red-90: "#E6E1D2"
+  ha-color-red-95: "#F5F2E8"
+  ha-color-neutral-05: "#161616"
+  ha-color-neutral-10: "#1D1D1B"
+  ha-color-neutral-20: "#252523"
+  ha-color-neutral-30: "#2E2E2B"
+  ha-color-neutral-40: "#3A3A37"
+  ha-color-neutral-50: "#5C5A54"
+  ha-color-neutral-60: "#8E8B82"
+  ha-color-neutral-70: "#B5B2A8"
+  ha-color-neutral-80: "#DAD6C8"
+  ha-color-neutral-90: "#E6E2D4"
+  ha-color-neutral-95: "#F5F2E8"
+  ha-color-on-primary-loud: "#EFECE1"
+  ha-color-on-danger-loud: "#EFECE1"
+
+  # ── Geometry: everything square, circles stay circles ──
+  ha-border-radius-sm: "0px"
+  ha-border-radius-md: "0px"
+  ha-border-radius-lg: "0px"
+  ha-border-radius-xl: "0px"
+  ha-border-radius-2xl: "0px"
+  ha-border-radius-3xl: "0px"
+  ha-border-radius-4xl: "0px"
+  ha-border-radius-5xl: "0px"
+  ha-border-radius-6xl: "0px"
+  ha-border-radius-square: "0px"
+  ha-border-radius-pill: "0px"
+  ha-border-radius-circle: "50%"
+  ha-picture-border-radius: "0px"
+  ha-picture-border-radius-sm: "0px"
+  ha-card-border-radius: "0px"
+  ha-dialog-border-radius: "0px"
+  ha-button-border-radius: "0px"
+  control-button-border-radius: "0px"
+  mdc-shape-small: "0px"
+  mdc-shape-medium: "0px"
+  mdc-shape-large: "0px"
+  wa-border-radius-s: "0px"
+  wa-border-radius-m: "0px"
+  wa-border-radius-l: "0px"
+  wa-border-radius-pill: "0px"
+  wa-panel-border-radius: "0px"
+  wa-form-control-border-radius: "0px"
+  ha-tooltip-border-radius: "0px"
+  wa-tooltip-border-radius: "0px"
+  ha-slider-track-size: "6px"
+  control-select-menu-border-radius: "0px"
+  control-slider-border-radius: "0px"
+  slider-track-bar-border-radius: "0px"
+  ha-bottom-sheet-border-radius: "0px"
+
+  # ── Borders: crisp and solid ──
+  ha-card-border-width: var(--paper-border-width)
+  ha-card-border-style: solid
+  ha-border-width-sm: "1px"
+  ha-border-width-md: var(--paper-border-width)
+  ha-border-width-lg: var(--paper-border-width-strong)
+  wa-border-width-s: "1px"
+  wa-border-width-m: var(--paper-border-width)
+  wa-border-width-l: var(--paper-border-width-strong)
+  wa-panel-border-width: var(--paper-border-width-strong)
+  wa-form-control-border-width: var(--paper-border-width)
+  wa-form-control-border-style: solid
+
+  # ── No shadows, no blur ──
+  ha-card-box-shadow: none
+  ha-box-shadow-s: none
+  ha-box-shadow-m: none
+  ha-box-shadow-l: none
+  wa-shadow-s: none
+  wa-shadow-m: none
+  wa-shadow-l: none
+  bar-box-shadow: none
+  control-slider-inset-shadow: none
+  dialog-box-shadow: none
+  ha-card-backdrop-filter: none
+  dialog-backdrop-filter: none
+  ha-dialog-scrim-backdrop-filter: none
+  ha-dialog-surface-backdrop-filter: none
+  ha-bottom-sheet-scrim-backdrop-filter: none
+  ha-bottom-sheet-surface-backdrop-filter: none
+  mdc-dialog-scrim-color: rgba(17, 17, 17, 0.85)
+  more-info-header-background: transparent
+  map-filter: none
+
+  # ════════════════ BUBBLE CARD (both modes) ════════════════
+  # Geometry — every radius token Bubble Card reads, all square
+  bubble-border-radius: "0px"
+  bubble-icon-border-radius: "0px"
+  bubble-sub-button-border-radius: "0px"
+  bubble-button-border-radius: "0px"
+  bubble-media-player-border-radius: "0px"
+  bubble-media-player-buttons-border-radius: "0px"
+  bubble-cover-buttons-border-radius: "0px"
+  bubble-select-list-border-radius: "0px"
+  bubble-select-button-border-radius: "0px"
+  bubble-calendar-border-radius: "0px"
+  bubble-horizontal-buttons-stack-border-radius: "0px"
+  bubble-pop-up-border-radius: "0px"
+  bubble-pop-up-content-border-radius: "0px"
+  # Borders & flatness
+  bubble-border: var(--paper-border-width) solid var(--paper-ink)
+  bubble-pop-up-border: var(--paper-border-width-strong) solid var(--paper-ink)
+  bubble-box-shadow: none
+  bubble-footer-box-shadow: none
+  bubble-backdrop-filter: none
+  # Surfaces
+  bubble-main-background-color: var(--paper-card)
+  bubble-secondary-background-color: var(--paper-surface)
+  bubble-icon-background-color: transparent
+  bubble-button-icon-background-color: transparent
+  bubble-sub-button-background-color: transparent
+  bubble-main-buttons-background-color: transparent
+  bubble-climate-background-color: transparent
+  bubble-climate-button-background-color: transparent
+  bubble-media-player-button-background-color: transparent
+  bubble-media-player-slider-background-color: var(--paper-surface)
+  bubble-sub-slider-background-color: var(--paper-surface)
+  bubble-horizontal-buttons-stack-background-color: var(--paper-card)
+  bubble-pop-up-main-background-color: var(--paper-card)
+  bubble-pop-up-background-color: var(--paper-card)
+  bubble-backdrop-background-color: var(--paper-scrim)
+  # Colour: one accent, ink for everything else
+  bubble-accent-color: var(--paper-red)
+  bubble-default-color: var(--paper-red)
+  bubble-button-accent-color: var(--paper-red)
+  bubble-climate-accent-color: var(--paper-red)
+  bubble-event-accent-color: var(--paper-red)
+  bubble-light-color: var(--paper-ink)
+  bubble-light-white-color: var(--paper-ink)
+  bubble-sub-button-light-background-color: var(--paper-ink)
+  bubble-sub-button-light-text-color: var(--paper-card)
+  bubble-sub-button-dark-text-color: var(--paper-ink)
+  bubble-media-player-play-pause-icon-color: var(--paper-red)
+  bubble-state-climate-heat-color: var(--paper-red)
+  bubble-state-climate-cool-color: var(--paper-ink)
+  bubble-state-climate-auto-color: var(--paper-ink)
+  bubble-state-climate-dry-color: var(--paper-ink)
+  bubble-state-climate-fan-only-color: var(--paper-ink)
+  bubble-state-climate-heat-cool-color: var(--paper-red)
+  bubble-list-item-accent-color: var(--paper-ink)
+  bubble-select-list-item-accent-color: var(--paper-ink)
+  bubble-pop-up-fade-color: var(--paper-card)
+  bubble-sub-button-highlight-font-weight: "700"
+
+  # ════════════════ DARK ════════════════
+  modes:
+    dark:
+      # Palette (custom helpers)
+      paper-bg: "#111111"
+      paper-card: "#111111"
+      paper-surface: "#161616"
+      paper-ink: "#EFECE1"
+      paper-on-ink: "#111111"
+      paper-muted: "#8E8B82"
+      paper-line: "rgba(239, 236, 225, 0.35)"
+      paper-red: "#D93829"
+      paper-red-fill: "#B8291C"
+      paper-red-text: "#E8473A"
+      paper-on-red: "#EFECE1"
+      paper-scrim: "rgba(17, 17, 17, 0.88)"
+
+      # Core
+      primary-color: "#D93829"
+      dark-primary-color: "#A02218"
+      light-primary-color: "#E8473A"
+      accent-color: "#D93829"
+      text-primary-color: "#EFECE1"
+      primary-text-color: "#EFECE1"
+      secondary-text-color: "#8E8B82"
+      disabled-text-color: "#6B6962"
+      text-light-color: "#8E8B82"
+      primary-background-color: "#111111"
+      secondary-background-color: "#161616"
+      card-background-color: "#111111"
+      ha-card-background: "#111111"
+      ha-card-background-active: "#EFECE1"
+      ha-card-border-color: "#EFECE1"
+      ha-color-on-neutral-loud: "#111111"
+      divider-color: "rgba(239, 236, 225, 0.35)"
+      outline-color: "#8E8B82"
+      outline-hover-color: "#EFECE1"
+      shadow-color: "transparent"
+      scrollbar-thumb-color: "#8E8B82"
+      clear-background-color: "#111111"
+      error-color: "#EB5144"
+      red-color: "#B8291C"
+      warning-color: "#EFECE1"
+      success-color: "#EFECE1"
+      info-color: "#EFECE1"
+
+      # Top bar, tabs, active tab underline
+      app-header-background-color: "#111111"
+      app-header-text-color: "#EFECE1"
+      app-header-border-bottom: "2px solid #EFECE1"
+      app-header-selection-bar-color: "#D93829"
+      mdc-tab-text-label-color-default: "#8E8B82"
+      mdc-theme-primary: "#D93829"
+      mdc-theme-secondary: "#D93829"
+      mdc-theme-surface: "#161616"
+      mdc-theme-on-surface: "#EFECE1"
+      mdc-theme-background: "#111111"
+
+      # Sidebar
+      sidebar-background-color: "#111111"
+      sidebar-text-color: "#EFECE1"
+      sidebar-icon-color: "#EFECE1"
+      sidebar-selected-background-color: "#EFECE1"
+      sidebar-selected-text-color: "#111111"
+      sidebar-selected-icon-color: "#D93829"
+
+      # Dialogs / pop-ups / menus
+      ha-dialog-surface-background: "#161616"
+      paper-dialog-background-color: "#161616"
+      mdc-dialog-heading-ink-color: "#EFECE1"
+      mdc-dialog-content-ink-color: "#EFECE1"
+      mdc-dialog-scroll-divider-color: "#EFECE1"
+      ha-bottom-sheet-surface-background: "#161616"
+      ha-bottom-sheet-handle-color: "#EFECE1"
+      ha-bottom-sheet-scrim-color: "rgba(17, 17, 17, 0.88)"
+      control-select-menu-background-color: "#161616"
+      control-select-menu-background-opacity: "1"
+      control-select-menu-focus-color: "#D93829"
+      control-slider-background: "#2A2A28"
+      control-slider-background-opacity: "1"
+      control-slider-color: "#D93829"
+      wa-color-surface-default: "#161616"
+      wa-color-surface-raised: "#161616"
+      wa-color-surface-border: "#EFECE1"
+      wa-color-text-normal: "#EFECE1"
+      wa-color-text-quiet: "#8E8B82"
+      paper-listbox-background-color: "#161616"
+      mdc-select-fill-color: "#161616"
+      mdc-select-ink-color: "#EFECE1"
+      mdc-select-idle-line-color: "#8E8B82"
+      mdc-select-hover-line-color: "#EFECE1"
+      mdc-select-dropdown-icon-color: "#EFECE1"
+
+      # Inputs
+      mdc-text-field-fill-color: "#161616"
+      mdc-text-field-ink-color: "#EFECE1"
+      mdc-text-field-label-ink-color: "#8E8B82"
+      mdc-text-field-idle-line-color: "#8E8B82"
+      mdc-text-field-hover-line-color: "#EFECE1"
+      mdc-text-field-outlined-idle-border-color: "#8E8B82"
+      mdc-text-field-outlined-hover-border-color: "#EFECE1"
+      input-fill-color: "#161616"
+      input-ink-color: "#EFECE1"
+      input-label-ink-color: "#8E8B82"
+      input-idle-line-color: "#8E8B82"
+      input-hover-line-color: "#EFECE1"
+      wa-form-control-background-color: "#161616"
+      wa-form-control-border-color: "#8E8B82"
+      wa-form-control-value-color: "#EFECE1"
+      wa-form-control-placeholder-color: "#8E8B82"
+      ha-color-form-background: "#161616"
+      ha-color-form-background-hover: "#161616"
+      ha-color-focus: "#D93829"
+      wa-focus-ring-color: "#D93829"
+
+      # Toggles
+      switch-checked-color: "#D93829"
+      switch-checked-track-color: "#D93829"
+      switch-checked-button-color: "#EFECE1"
+      switch-unchecked-color: "#EFECE1"
+      switch-unchecked-track-color: "#111111"
+      switch-unchecked-button-color: "#EFECE1"
+      paper-toggle-button-checked-bar-color: "#D93829"
+      paper-toggle-button-checked-button-color: "#EFECE1"
+      paper-toggle-button-checked-ink-color: "#D93829"
+      paper-toggle-button-unchecked-bar-color: "#8E8B82"
+      paper-toggle-button-unchecked-button-color: "#EFECE1"
+      paper-toggle-button-unchecked-ink-color: "#8E8B82"
+      ha-switch-background-color: "#111111"
+      ha-switch-background-color-hover: "#111111"
+      ha-switch-border-color: "#EFECE1"
+      ha-switch-thumb-background-color: "#EFECE1"
+      ha-switch-thumb-background-color-hover: "#EFECE1"
+      ha-switch-thumb-border-color: "#EFECE1"
+      ha-switch-checked-background-color: "#B8291C"
+      ha-switch-checked-background-color-hover: "#A02218"
+      ha-switch-checked-border-color: "#B8291C"
+      ha-switch-checked-border-color-hover: "#A02218"
+      ha-switch-checked-thumb-background-color: "#EFECE1"
+      ha-switch-checked-thumb-background-color-hover: "#EFECE1"
+      ha-switch-checked-thumb-border-color: "#EFECE1"
+
+      # Sliders
+      slider-color: "#D93829"
+      slider-secondary-color: "#8E8B82"
+      slider-track-color: "#8E8B82"
+      slider-bar-color: "#D93829"
+      paper-slider-active-color: "#D93829"
+      paper-slider-secondary-color: "#8E8B82"
+      paper-slider-container-color: "#8E8B82"
+      paper-slider-knob-color: "#EFECE1"
+      paper-slider-knob-start-color: "#EFECE1"
+      paper-slider-pin-color: "#D93829"
+      ha-slider-track-color: "#2A2A28"
+      ha-slider-indicator-color: "#D93829"
+      ha-slider-thumb-color: "#EFECE1"
+      ha-tooltip-background-color: "#EFECE1"
+      ha-tooltip-text-color: "#111111"
+      wa-tooltip-border-width: "0px"
+
+      # Buttons / chips / tables
+      ha-button-neutral-color: "#EFECE1"
+      ha-button-neutral-light-color: "#161616"
+      ha-button-primary-light-color: "#161616"
+      ha-button-warning-light-color: "#161616"
+      chip-background-color: "#161616"
+      control-button-background-color: "#EFECE1"
+      table-header-background-color: "#161616"
+      table-row-background-color: "#111111"
+      table-row-alternative-background-color: "#161616"
+      data-table-background-color: "#111111"
+      label-badge-background-color: "#111111"
+      label-badge-text-color: "#EFECE1"
+      label-badge-red: "#D93829"
+      label-badge-green: "#EFECE1"
+      label-badge-blue: "#EFECE1"
+      label-badge-yellow: "#EFECE1"
+
+      # Entity state colours — monochrome, red only means "attention / active"
+      state-icon-color: "#EFECE1"
+      state-icon-active-color: "#D93829"
+      state-icon-unavailable-color: "#6B6962"
+      state-active-color: "#D93829"
+      state-inactive-color: "#8E8B82"
+      state-unavailable-color: "#6B6962"
+      state-icon-error-color: "#D93829"
+      state-light-active-color: "#D93829"
+      state-switch-active-color: "#D93829"
+      state-media_player-active-color: "#D93829"
+      state-climate-heat-color: "#D93829"
+      state-climate-heat-cool-color: "#D93829"
+      state-climate-cool-color: "#EFECE1"
+      state-climate-auto-color: "#EFECE1"
+      state-climate-dry-color: "#EFECE1"
+      state-climate-fan_only-color: "#EFECE1"
+      state-lock-locked-color: "#EFECE1"
+      state-lock-locking-color: "#EFECE1"
+      state-lock-unlocked-color: "#D93829"
+      state-lock-unlocking-color: "#D93829"
+      state-lock-open-color: "#D93829"
+      state-lock-opening-color: "#D93829"
+      state-lock-jammed-color: "#D93829"
+      state-binary_sensor-active-color: "#D93829"
+      state-cover-active-color: "#D93829"
+      state-fan-active-color: "#D93829"
+      state-person-active-color: "#EFECE1"
+      state-person-home-color: "#EFECE1"
+      state-device_tracker-home-color: "#EFECE1"
+      state-update-active-color: "#D93829"
+      state-vacuum-active-color: "#D93829"
+
+    # ════════════════ LIGHT ════════════════
+    light:
+      # Palette (custom helpers)
+      paper-bg: "#EFECE1"
+      paper-card: "#EFECE1"
+      paper-surface: "#F5F2E8"
+      paper-ink: "#141414"
+      paper-on-ink: "#EFECE1"
+      paper-muted: "#5C5A54"
+      paper-line: "rgba(20, 20, 20, 0.35)"
+      paper-red: "#D93829"
+      paper-red-fill: "#B8291C"
+      paper-red-text: "#B8291C"
+      paper-on-red: "#EFECE1"
+      paper-scrim: "rgba(239, 236, 225, 0.88)"
+
+      # Core
+      primary-color: "#D93829"
+      dark-primary-color: "#A02218"
+      light-primary-color: "#E8473A"
+      accent-color: "#D93829"
+      text-primary-color: "#EFECE1"
+      primary-text-color: "#141414"
+      secondary-text-color: "#5C5A54"
+      disabled-text-color: "#8E8B82"
+      text-light-color: "#5C5A54"
+      primary-background-color: "#EFECE1"
+      secondary-background-color: "#F5F2E8"
+      card-background-color: "#EFECE1"
+      ha-card-background: "#EFECE1"
+      ha-card-background-active: "#141414"
+      ha-card-border-color: "#141414"
+      ha-color-on-neutral-loud: "#EFECE1"
+      divider-color: "rgba(20, 20, 20, 0.35)"
+      outline-color: "#5C5A54"
+      outline-hover-color: "#141414"
+      shadow-color: "transparent"
+      scrollbar-thumb-color: "#5C5A54"
+      clear-background-color: "#EFECE1"
+      error-color: "#B8291C"
+      red-color: "#B8291C"
+      warning-color: "#141414"
+      success-color: "#141414"
+      info-color: "#141414"
+
+      # Top bar, tabs, active tab underline
+      app-header-background-color: "#EFECE1"
+      app-header-text-color: "#141414"
+      app-header-border-bottom: "2px solid #141414"
+      app-header-selection-bar-color: "#D93829"
+      mdc-tab-text-label-color-default: "#5C5A54"
+      mdc-theme-primary: "#D93829"
+      mdc-theme-secondary: "#D93829"
+      mdc-theme-surface: "#F5F2E8"
+      mdc-theme-on-surface: "#141414"
+      mdc-theme-background: "#EFECE1"
+
+      # Sidebar
+      sidebar-background-color: "#EFECE1"
+      sidebar-text-color: "#141414"
+      sidebar-icon-color: "#141414"
+      sidebar-selected-background-color: "#141414"
+      sidebar-selected-text-color: "#EFECE1"
+      sidebar-selected-icon-color: "#D93829"
+
+      # Dialogs / pop-ups / menus
+      ha-dialog-surface-background: "#F5F2E8"
+      paper-dialog-background-color: "#F5F2E8"
+      mdc-dialog-heading-ink-color: "#141414"
+      mdc-dialog-content-ink-color: "#141414"
+      mdc-dialog-scroll-divider-color: "#141414"
+      ha-bottom-sheet-surface-background: "#F5F2E8"
+      ha-bottom-sheet-handle-color: "#141414"
+      ha-bottom-sheet-scrim-color: "rgba(239, 236, 225, 0.88)"
+      control-select-menu-background-color: "#F5F2E8"
+      control-select-menu-background-opacity: "1"
+      control-select-menu-focus-color: "#D93829"
+      control-slider-background: "#D8D4C6"
+      control-slider-background-opacity: "1"
+      control-slider-color: "#D93829"
+      wa-color-surface-default: "#F5F2E8"
+      wa-color-surface-raised: "#F5F2E8"
+      wa-color-surface-border: "#141414"
+      wa-color-text-normal: "#141414"
+      wa-color-text-quiet: "#5C5A54"
+      paper-listbox-background-color: "#F5F2E8"
+      mdc-select-fill-color: "#F5F2E8"
+      mdc-select-ink-color: "#141414"
+      mdc-select-idle-line-color: "#5C5A54"
+      mdc-select-hover-line-color: "#141414"
+      mdc-select-dropdown-icon-color: "#141414"
+
+      # Inputs
+      mdc-text-field-fill-color: "#F5F2E8"
+      mdc-text-field-ink-color: "#141414"
+      mdc-text-field-label-ink-color: "#5C5A54"
+      mdc-text-field-idle-line-color: "#5C5A54"
+      mdc-text-field-hover-line-color: "#141414"
+      mdc-text-field-outlined-idle-border-color: "#5C5A54"
+      mdc-text-field-outlined-hover-border-color: "#141414"
+      input-fill-color: "#F5F2E8"
+      input-ink-color: "#141414"
+      input-label-ink-color: "#5C5A54"
+      input-idle-line-color: "#5C5A54"
+      input-hover-line-color: "#141414"
+      wa-form-control-background-color: "#F5F2E8"
+      wa-form-control-border-color: "#5C5A54"
+      wa-form-control-value-color: "#141414"
+      wa-form-control-placeholder-color: "#5C5A54"
+      ha-color-form-background: "#F5F2E8"
+      ha-color-form-background-hover: "#F5F2E8"
+      ha-color-focus: "#D93829"
+      wa-focus-ring-color: "#D93829"
+
+      # Toggles
+      switch-checked-color: "#D93829"
+      switch-checked-track-color: "#D93829"
+      switch-checked-button-color: "#EFECE1"
+      switch-unchecked-color: "#141414"
+      switch-unchecked-track-color: "#EFECE1"
+      switch-unchecked-button-color: "#141414"
+      paper-toggle-button-checked-bar-color: "#D93829"
+      paper-toggle-button-checked-button-color: "#EFECE1"
+      paper-toggle-button-checked-ink-color: "#D93829"
+      paper-toggle-button-unchecked-bar-color: "#5C5A54"
+      paper-toggle-button-unchecked-button-color: "#141414"
+      paper-toggle-button-unchecked-ink-color: "#5C5A54"
+      ha-switch-background-color: "#EFECE1"
+      ha-switch-background-color-hover: "#EFECE1"
+      ha-switch-border-color: "#141414"
+      ha-switch-thumb-background-color: "#141414"
+      ha-switch-thumb-background-color-hover: "#141414"
+      ha-switch-thumb-border-color: "#141414"
+      ha-switch-checked-background-color: "#B8291C"
+      ha-switch-checked-background-color-hover: "#A02218"
+      ha-switch-checked-border-color: "#B8291C"
+      ha-switch-checked-border-color-hover: "#A02218"
+      ha-switch-checked-thumb-background-color: "#EFECE1"
+      ha-switch-checked-thumb-background-color-hover: "#EFECE1"
+      ha-switch-checked-thumb-border-color: "#EFECE1"
+
+      # Sliders
+      slider-color: "#D93829"
+      slider-secondary-color: "#5C5A54"
+      slider-track-color: "#5C5A54"
+      slider-bar-color: "#D93829"
+      paper-slider-active-color: "#D93829"
+      paper-slider-secondary-color: "#5C5A54"
+      paper-slider-container-color: "#5C5A54"
+      paper-slider-knob-color: "#141414"
+      paper-slider-knob-start-color: "#141414"
+      paper-slider-pin-color: "#D93829"
+      ha-slider-track-color: "#D8D4C6"
+      ha-slider-indicator-color: "#D93829"
+      ha-slider-thumb-color: "#141414"
+      ha-tooltip-background-color: "#141414"
+      ha-tooltip-text-color: "#EFECE1"
+      wa-tooltip-border-width: "0px"
+
+      # Buttons / chips / tables
+      ha-button-neutral-color: "#141414"
+      ha-button-neutral-light-color: "#F5F2E8"
+      ha-button-primary-light-color: "#F5F2E8"
+      ha-button-warning-light-color: "#F5F2E8"
+      chip-background-color: "#F5F2E8"
+      control-button-background-color: "#141414"
+      table-header-background-color: "#F5F2E8"
+      table-row-background-color: "#EFECE1"
+      table-row-alternative-background-color: "#F5F2E8"
+      data-table-background-color: "#EFECE1"
+      label-badge-background-color: "#EFECE1"
+      label-badge-text-color: "#141414"
+      label-badge-red: "#D93829"
+      label-badge-green: "#141414"
+      label-badge-blue: "#141414"
+      label-badge-yellow: "#141414"
+
+      # Entity state colours — monochrome, red only means "attention / active"
+      state-icon-color: "#141414"
+      state-icon-active-color: "#D93829"
+      state-icon-unavailable-color: "#8E8B82"
+      state-active-color: "#D93829"
+      state-inactive-color: "#5C5A54"
+      state-unavailable-color: "#8E8B82"
+      state-icon-error-color: "#D93829"
+      state-light-active-color: "#D93829"
+      state-switch-active-color: "#D93829"
+      state-media_player-active-color: "#D93829"
+      state-climate-heat-color: "#D93829"
+      state-climate-heat-cool-color: "#D93829"
+      state-climate-cool-color: "#141414"
+      state-climate-auto-color: "#141414"
+      state-climate-dry-color: "#141414"
+      state-climate-fan_only-color: "#141414"
+      state-lock-locked-color: "#141414"
+      state-lock-locking-color: "#141414"
+      state-lock-unlocked-color: "#D93829"
+      state-lock-unlocking-color: "#D93829"
+      state-lock-open-color: "#D93829"
+      state-lock-opening-color: "#D93829"
+      state-lock-jammed-color: "#D93829"
+      state-binary_sensor-active-color: "#D93829"
+      state-cover-active-color: "#D93829"
+      state-fan-active-color: "#D93829"
+      state-person-active-color: "#141414"
+      state-person-home-color: "#141414"
+      state-device_tracker-home-color: "#141414"
+      state-update-active-color: "#D93829"
+      state-vacuum-active-color: "#D93829"

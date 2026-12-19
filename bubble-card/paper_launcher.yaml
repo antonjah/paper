@@ -1,0 +1,211 @@
+# Paper Launcher — Bubble Card module (global)
+#
+# Applies to EVERY Bubble Card as soon as it is installed (is_global: true), so the
+# dashboard needs no per-card `styles:`. Needs the "Paper Launcher" HA theme to be active:
+# all colours / radii / borders come from its `--paper-*` and `--bubble-*` variables, so this
+# one file restyles itself for dark and light.
+#
+# Install — pick ONE:
+#   A) Bubble Card Tools installed: copy this file to /config/www/bubble/modules/paper_launcher.yaml
+#   B) No Bubble Card Tools: append the block below to /config/www/bubble/bubble-modules.yaml
+#      (create the file if it does not exist).
+# Then hard-refresh the dashboard (Cmd/Ctrl+Shift+R).
+#
+# Same CSS without modules: paste the `code:` body into a card's `styles: |` (YAML editor).
+paper_launcher:
+  name: Paper Launcher
+  version: v1.0.0
+  creator: antonjah
+  description: Flat, brutalist paper/ink styling for all Bubble Cards. Pairs with the Paper Launcher theme.
+  is_global: true
+  code: |
+    /* ── 1. Type: condensed, bold, tabular numerals ───────────────────────── */
+    .bubble-container {
+      font-family: var(--paper-font-stack, "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-feature-settings: "tnum" 1, "lnum" 1;
+    }
+    .bubble-name,
+    .bubble-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .bubble-state,
+    .bubble-artist {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 1 !important;
+      color: var(--paper-muted);
+    }
+    .bubble-sub-button,
+    .bubble-temperature-display,
+    .bubble-range-value {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    /* Text-labelled sub-buttons are uppercase; bare sensor read-outs keep their case
+       so units stay correct (µg/m³, kWh). */
+    .bubble-sub-button.background-on,
+    .bubble-sub-button.background-off,
+    .bubble-sub-button.is-select {
+      text-transform: uppercase;
+    }
+
+    /* ── 2. Flat: no easing, no shadows, no gradients ─────────────────────── */
+    .bubble-background,
+    .bubble-sub-button,
+    .bubble-icon-container,
+    .bubble-main-icon,
+    .bubble-name,
+    .bubble-state,
+    .bubble-range-fill,
+    .bubble-media-button {
+      transition: none !important;
+      box-shadow: none !important;
+    }
+    ha-card { border-radius: 0 !important; }
+    /* Bubble fades scroller edges with a gradient mask; cut them clean instead. */
+    .scrolling-container,
+    .bubble-pop-up-container,
+    .card-content,
+    .bubble-calendar-content {
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+    }
+
+    /* ── 3. Icon: sharp bordered box, ink by default, red when active ─────── */
+    .bubble-icon-container {
+      box-sizing: border-box;
+      border: var(--paper-border-width, 1.5px) solid var(--paper-ink);
+      background-color: transparent !important;
+      color: var(--paper-ink) !important;
+    }
+    /* Bubble also sets a colour inline on the <ha-icon> itself; make it follow the box. */
+    .bubble-main-icon {
+      opacity: 1 !important;
+      color: inherit !important;
+    }
+    ha-card.is-on .bubble-icon-container { color: var(--paper-red) !important; }
+
+    /* ── 4. Room / button cards ───────────────────────────────────────────── */
+    /* OFF = flat surface, ink border (already from --bubble-border).
+       ON  = inverted block: ink fill, surface-coloured text, red icon. */
+    ha-card.is-on .bubble-button-card-container:not(:has(.bubble-range-slider)) .bubble-background {
+      background-color: var(--paper-ink) !important;
+      opacity: 1 !important;
+    }
+    ha-card.is-on .bubble-button-card-container:not(:has(.bubble-range-slider)) .bubble-name,
+    ha-card.is-on .bubble-button-card-container:not(:has(.bubble-range-slider)) .bubble-state,
+    ha-card.is-on .bubble-button-card-container:not(:has(.bubble-range-slider)) .bubble-sub-button:not(.background-on):not(.background-off) {
+      color: var(--paper-on-ink) !important;
+    }
+    ha-card.is-on .bubble-button-card-container:not(:has(.bubble-range-slider)) .bubble-icon-container,
+    ha-card.is-on .bubble-button-card-container:not(:has(.bubble-range-slider)) .bubble-sub-button:not(.background-on):not(.background-off) {
+      border-color: var(--paper-on-ink);
+    }
+    /* UNAVAILABLE = dashed, muted */
+    ha-card.is-unavailable .bubble-container {
+      border-style: dashed;
+      border-color: var(--paper-muted);
+    }
+    ha-card.is-unavailable .bubble-name { color: var(--paper-muted); }
+
+    /* ── 5. Sub-buttons: sharp bordered rectangles ────────────────────────── */
+    .bubble-sub-button {
+      box-sizing: border-box;
+      border: var(--paper-border-width, 1.5px) solid var(--paper-ink);
+      background-color: transparent;
+    }
+    /* Lock / alarm-style sub-buttons: calm outline while fine … */
+    .bubble-sub-button.background-on {
+      background-color: transparent !important;
+      color: var(--paper-ink) !important;
+    }
+    /* … solid red when Bubble flags the entity as unlocked / error. Bubble then sets
+       --bubble-sub-button-light-background-color to var(--red-color, …) inline. */
+    .bubble-sub-button.background-on[style*="--red-color"] {
+      background-color: var(--paper-red-fill) !important;
+      border-color: var(--paper-red-fill);
+      color: var(--paper-on-red) !important;
+    }
+
+    /* ── 6. Climate ───────────────────────────────────────────────────────── */
+    ha-card.is-on .bubble-climate-container {
+      border-color: var(--paper-red);
+      border-width: var(--paper-border-width-strong, 2px);
+    }
+    .bubble-temperature-container {
+      box-sizing: border-box;
+      height: 36px;
+      overflow: hidden;
+      border: var(--paper-border-width, 1.5px) solid var(--paper-ink);
+      background-color: transparent;
+    }
+    .bubble-temperature-display {
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      border-inline: var(--paper-border-width, 1.5px) solid var(--paper-ink);
+    }
+
+    /* ── 7. Media player ──────────────────────────────────────────────────── */
+    .bubble-media-button {
+      box-sizing: border-box;
+      border: var(--paper-border-width, 1.5px) solid var(--paper-ink);
+      background-color: transparent;
+      color: var(--paper-ink);
+    }
+    /* Play/pause is the one round, red-outlined control (cf. the launcher's Spotify widget). */
+    .bubble-play-pause-button {
+      border: var(--paper-border-width-strong, 2px) solid var(--paper-red) !important;
+      border-radius: 50% !important;
+      background-color: transparent !important;
+    }
+    .bubble-play-pause-button .bubble-media-button-icon { color: var(--paper-red) !important; }
+
+    /* ── 8. Sliders: the fill becomes a solid 6px red rule along the card's bottom edge,
+          so the name/value always sit on a clean surface (no 70 % grey wash). ───────── */
+    .bubble-range-slider .bubble-range-fill {
+      background-color: var(--paper-red) !important;
+      opacity: 1 !important;
+    }
+    .bubble-range-fill.fill-orientation-left,
+    .bubble-range-fill.fill-orientation-right {
+      top: auto;
+      bottom: 0;
+      height: 4px;
+    }
+
+    /* ── 9. Pop-ups: square, ink drag handle (all header variants) ────────── */
+    .bubble-pop-up > .bubble-header-container::before {
+      border-radius: 0 !important;
+      background-color: var(--paper-ink) !important;
+    }
+    .bubble-pop-up.popup-style-home-assistant > .bubble-header-container::after { display: none; }
+
+    /* ── 10. Select / dropdown menus: bordered panel, flush rows, inverted selection ── */
+    ha-dropdown::part(menu) {
+      border: var(--paper-border-width-strong, 2px) solid var(--paper-ink) !important;
+      background-color: var(--paper-card) !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+    ha-dropdown-item {
+      margin: 0 !important;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    ha-dropdown-item[selected] {
+      --primary-color: var(--paper-on-ink) !important;
+      --ha-color-fill-primary-quiet-resting: var(--paper-ink) !important;
+      --ha-color-fill-primary-quiet-hover: var(--paper-ink) !important;
+      color: var(--paper-on-ink) !important;
+    }
